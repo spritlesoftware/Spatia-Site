@@ -21,4 +21,4 @@ jobs:
         with:
           url: https://www.spatia.sg
           min-score: 75
-          format: github
+          format: text
