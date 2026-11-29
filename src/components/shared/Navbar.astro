@@ -1,146 +1,469 @@
 ---
-import logoSpatia from '../../assets/logo-spatia-header.png';
+import logoSpatia from '../../assets/logo-spatia-header.svg';
 
 interface Props {
   activeLink?: 'nexa' | 'technology' | 'experience' | 'humans' | 'blog' | 'h2r' | 'whitepaper';
 }
 
-const { activeLink } = Astro.props;
+const path = Astro.url.pathname;
 
-const links = [
-  { label: 'Spatia Nexa',  href: '/',           id: 'nexa'  },
-  { label: 'Technology', href: '/technology', id: 'technology' },
-  { label: 'Experience Centre', href: '/experience-centre', id: 'experience' },
-  { label: 'Humans',     href: '/humans',     id: 'humans'     },
-  { label: 'Blogs',      href: '/blog',       id: 'blog'       },
-  { label: 'Whitepaper', href: '/whitepaper/vision-guided-robotic-quality-inspection/', id: 'whitepaper' },
+type SubItem = { label: string; desc: string; href: string };
+type Dropdown = { key: string; label: string; items: SubItem[] };
+type NavEntry =
+  | { type: 'dropdown'; config: Dropdown }
+  | { type: 'link'; label: string; href: string; key: 'technology' | 'experience' };
+
+const navEntries: NavEntry[] = [
+  {
+    type: 'dropdown',
+    config: {
+      key: 'solutions',
+      label: 'Solutions',
+      items: [
+        {
+          label: 'Cognitive Assembly',
+          desc: 'Pick and place from the CAD. No training data.',
+          href: '/#cognitive-assembly',
+        },
+        {
+          label: 'Vision Guided Robotic Inspection',
+          desc: 'The robot carries the camera to every check point.',
+          href: '/#vision-inspection',
+        },
+      ],
+    },
+  },
+  { type: 'link', label: 'Technology', href: '/technology/', key: 'technology' },
+  { type: 'link', label: 'Experience Centre', href: '/experience-centre/', key: 'experience' },
+  {
+    type: 'dropdown',
+    config: {
+      key: 'resources',
+      label: 'Resources',
+      items: [
+        {
+          label: 'Whitepaper',
+          desc: 'Give the camera an arm.',
+          href: '/whitepaper/vision-guided-robotic-quality-inspection/',
+        },
+        { label: 'Blog', desc: 'Notes from the factory floor.', href: '/blog/' },
+        {
+          label: 'Picking cell guide',
+          desc: 'How to evaluate a picking cell.',
+          href: '/guides/picking-cell/',
+        },
+        { label: 'Glossary', desc: 'Robotics terms in plain words.', href: '/glossary/' },
+        {
+          label: 'H2R',
+          desc: 'Long-form conversations on human and machine intelligence.',
+          href: '/h2r/',
+        },
+      ],
+    },
+  },
+  {
+    type: 'dropdown',
+    config: {
+      key: 'company',
+      label: 'Company',
+      items: [
+        { label: 'Team', desc: 'The people building Spatia.', href: '/humans/' },
+        { label: 'Join us', desc: 'Open roles.', href: '/humans/#join' },
+        { label: 'Contact', desc: 'Talk to us or visit Chennai.', href: '/contact/' },
+      ],
+    },
+  },
 ];
+
+const isActive = (key: string) => {
+  if (key === 'solutions') return path === '/';
+  if (key === 'technology') return path.startsWith('/technology');
+  if (key === 'experience') return path.startsWith('/experience-centre');
+  if (key === 'resources') {
+    return ['/blog', '/whitepaper', '/guides', '/glossary', '/h2r'].some((prefix) =>
+      path.startsWith(prefix),
+    );
+  }
+  if (key === 'company') return path.startsWith('/humans') || path.startsWith('/perspectives');
+  return false;
+};
+
+const topClass = (active: boolean) =>
+  [
+    'relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-sm text-[15.5px] transition-colors duration-150',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AC95] focus-visible:ring-offset-2',
+    active ? 'font-semibold text-[#0F4A46]' : 'font-medium text-[#0E1114] hover:text-[#0F4A46]',
+  ].join(' ');
 ---
 
 <nav
   id="navbar"
-  class="fixed top-0 w-full z-50 h-20 md:h-24 bg-white border-b border-sp-border transition-shadow duration-300"
+  class="fixed top-0 z-50 h-20 w-full border-b border-sp-border bg-white transition-shadow duration-300 md:h-24"
 >
-  <div class="flex justify-between items-center px-4 sm:px-8 lg:px-16 h-full">
-
-    <!-- Logo -->
-    <a href="/" class="flex-shrink-0 flex items-center">
-      <img src={logoSpatia.src} alt="Spatia" class="h-10 md:h-14 w-auto" />
+  <div class="flex h-full items-center justify-between px-4 sm:px-8 lg:px-16">
+    <a href="/" aria-label="Spatia home" class="flex flex-shrink-0 items-center">
+      <img src={logoSpatia.src} alt="" class="h-7 w-auto md:h-8" />
     </a>
 
-    <!-- Nav links (desktop & large tablet) -->
-    <div class="hidden lg:flex items-center gap-5 xl:gap-7 2xl:gap-10">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class:list={[
-            'whitespace-nowrap text-[16px] transition-colors duration-200',
-            link.id === activeLink
-              ? 'text-sp-heading font-semibold'
-              : 'text-sp-body font-medium hover:text-sp-heading',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
+    <div class="hidden items-center gap-5 lg:flex xl:gap-6 2xl:gap-8">
+      {navEntries.map((entry) =>
+        entry.type === 'dropdown' ? (
+          <div class="relative" data-dropdown data-key={entry.config.key}>
+            <button
+              type="button"
+              class={topClass(isActive(entry.config.key))}
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls={`${entry.config.key}-menu`}
+              data-dropdown-trigger
+            >
+              {entry.config.label}
+              <svg
+                data-chevron
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="transition-transform duration-200"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+              {isActive(entry.config.key) && (
+                <span
+                  class="pointer-events-none absolute -bottom-2 left-0 right-0 h-0.5 rounded-full bg-[#01AC95]"
+                  aria-hidden="true"
+                ></span>
+              )}
+            </button>
+
+            <div
+              id={`${entry.config.key}-menu`}
+              data-dropdown-panel
+              role="menu"
+              hidden
+              class="absolute left-1/2 top-full z-50 mt-3 w-[340px] -translate-x-1/2 rounded-2xl border border-[#E6E6EA] bg-white p-3 shadow-[0_24px_60px_-30px_rgba(14,17,20,0.35)]"
+            >
+              {entry.config.items.map((item) => (
+                <a
+                  href={item.href}
+                  role="menuitem"
+                  class="block rounded-xl px-3 py-2.5 transition-colors duration-150 hover:bg-[#E6E6EA] focus:bg-[#E6E6EA] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01AC95]"
+                >
+                  <span class="block text-[15px] font-medium leading-snug text-[#0E1114]">
+                    {item.label}
+                  </span>
+                  <span class="mt-0.5 block text-[13px] leading-snug text-[#0E1114]/55">
+                    {item.desc}
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a
+            href={entry.href}
+            class={topClass(isActive(entry.key))}
+            aria-current={isActive(entry.key) ? 'page' : undefined}
+          >
+            {entry.label}
+            {isActive(entry.key) && (
+              <span
+                class="pointer-events-none absolute -bottom-2 left-0 right-0 h-0.5 rounded-full bg-[#01AC95]"
+                aria-hidden="true"
+              ></span>
+            )}
+          </a>
+        )
+      )}
+
+      <a
+        href="/contact/"
+        class="ml-2 inline-flex h-10 items-center justify-center rounded-xl bg-[#0F4A46] px-5 text-[15px] font-semibold text-white transition-colors duration-150 hover:bg-[#0A3330] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AC95] focus-visible:ring-offset-2"
+      >
+        Book a demo
+      </a>
     </div>
 
-
-    <!-- Mobile / Tablet hamburger -->
     <button
       id="mobile-menu-btn"
-      class="lg:hidden p-2 text-sp-body hover:text-sp-heading transition-colors"
+      type="button"
+      class="flex h-11 w-11 items-center justify-center rounded-full text-sp-body transition-colors hover:bg-[#E6E6EA] hover:text-sp-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AC95] lg:hidden"
       aria-label="Open menu"
       aria-expanded="false"
+      aria-controls="mobile-menu"
     >
-      <svg id="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="3" y1="6"  x2="21" y2="6"/>
-        <line x1="3" y1="12" x2="21" y2="12"/>
-        <line x1="3" y1="18" x2="21" y2="18"/>
-      </svg>
-      <svg id="close-icon" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="18" y1="6"  x2="6"  y2="18"/>
-        <line x1="6"  y1="6"  x2="18" y2="18"/>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
-
   </div>
 </nav>
 
-<!-- Backdrop overlay for mobile menu -->
-<div
-  id="mobile-menu-backdrop"
-  class="fixed inset-0 top-20 md:top-24 bg-black/25 backdrop-blur-sm z-30 hidden lg:hidden transition-opacity"
-  aria-hidden="true"
-></div>
-
-<!-- Mobile menu panel -->
+<!-- Phone and tablet panel -->
 <div
   id="mobile-menu"
-  class="fixed top-20 md:top-24 inset-x-0 z-40 bg-white border-b border-sp-border shadow-xl hidden lg:hidden max-h-[calc(100vh-5rem)] overflow-y-auto"
+  class="fixed inset-0 z-[60] bg-white lg:hidden"
+  hidden
+  aria-hidden="true"
 >
-  <div class="flex flex-col px-4 sm:px-8 pb-6 pt-3 gap-1">
-    {links.map((link) => (
-      <a
-        href={link.href}
-        class:list={[
-          'px-4 py-3.5 rounded-lg text-[17px] font-medium transition-colors duration-150',
-          link.id === activeLink
-            ? 'text-sp-heading font-semibold bg-gray-50'
-            : 'text-sp-body hover:text-sp-heading hover:bg-gray-50',
-        ]}
-      >
-        {link.label}
+  <div class="flex h-full flex-col">
+    <div class="flex h-20 flex-shrink-0 items-center justify-between border-b border-[#E6E6EA] px-4">
+      <a href="/" aria-label="Spatia home" data-mobile-close>
+        <img src={logoSpatia.src} alt="" class="h-7 w-auto" />
       </a>
-    ))}
+      <button
+        id="mobile-menu-close"
+        type="button"
+        aria-label="Close menu"
+        class="flex h-11 w-11 items-center justify-center rounded-full text-sp-body transition-colors hover:bg-[#E6E6EA] hover:text-sp-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AC95]"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-4 pb-4 pt-1">
+      {navEntries.map((entry) =>
+        entry.type === 'dropdown' ? (
+          <div data-accordion data-key={entry.config.key}>
+            <button
+              type="button"
+              class="flex min-h-[48px] w-full items-center justify-between border-b border-[#E6E6EA] py-3 text-left text-[17px] font-semibold text-[#0E1114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01AC95]"
+              aria-expanded="false"
+              aria-controls={`mobile-${entry.config.key}`}
+              data-accordion-trigger
+            >
+              {entry.config.label}
+              <svg
+                data-accordion-chevron
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="transition-transform duration-200"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div id={`mobile-${entry.config.key}`} class="border-b border-[#E6E6EA] pb-2" hidden>
+              {entry.config.items.map((item) => (
+                <a
+                  href={item.href}
+                  data-mobile-close
+                  class="flex min-h-[44px] items-center py-2.5 pl-2 pr-2 text-[15.5px] text-[#0E1114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01AC95]"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a
+            href={entry.href}
+            data-mobile-close
+            class="flex min-h-[48px] items-center border-b border-[#E6E6EA] py-3 text-[17px] font-semibold text-[#0E1114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#01AC95]"
+          >
+            {entry.label}
+          </a>
+        )
+      )}
+    </div>
+
+    <div class="flex-shrink-0 border-t border-[#E6E6EA] p-4">
+      <a
+        href="/contact/"
+        data-mobile-close
+        class="flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#0F4A46] px-5 text-[16px] font-semibold text-white transition-colors duration-150 hover:bg-[#0A3330] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#01AC95] focus-visible:ring-offset-2"
+      >
+        Book a demo
+      </a>
+    </div>
   </div>
 </div>
 
+<style>
+  [data-dropdown][data-open='true'] [data-chevron],
+  [data-accordion][data-open='true'] [data-accordion-chevron] {
+    transform: rotate(180deg);
+  }
+</style>
+
 <script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  const backdrop = document.getElementById('mobile-menu-backdrop');
-  const hamburger = document.getElementById('hamburger-icon');
-  const closeIcon = document.getElementById('close-icon');
+  // Desktop dropdowns
+  const dropdownEls = Array.from(document.querySelectorAll<HTMLElement>('[data-dropdown]'));
+  type Controller = {
+    trigger: HTMLButtonElement;
+    panel: HTMLElement;
+    items: HTMLAnchorElement[];
+    open: (focusIndex?: number) => void;
+    close: () => void;
+  };
+  const controllers = new Map<HTMLElement, Controller>();
+  let openDropdown: HTMLElement | null = null;
 
-  function openMenu() {
-    menu?.classList.remove('hidden');
-    backdrop?.classList.remove('hidden');
-    hamburger?.classList.add('hidden');
-    closeIcon?.classList.remove('hidden');
-    btn?.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('overflow-hidden');
-  }
+  const closeAll = (except?: HTMLElement) => {
+    controllers.forEach((controller, el) => {
+      if (el !== except) controller.close();
+    });
+  };
 
-  function closeMenu() {
-    menu?.classList.add('hidden');
-    backdrop?.classList.add('hidden');
-    hamburger?.classList.remove('hidden');
-    closeIcon?.classList.add('hidden');
-    btn?.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('overflow-hidden');
-  }
+  dropdownEls.forEach((el) => {
+    const trigger = el.querySelector<HTMLButtonElement>('[data-dropdown-trigger]');
+    const panel = el.querySelector<HTMLElement>('[data-dropdown-panel]');
+    if (!trigger || !panel) return;
+    const items = Array.from(panel.querySelectorAll<HTMLAnchorElement>('a'));
+    let closeTimer: number | undefined;
 
-  btn?.addEventListener('click', () => {
-    const isOpen = !menu?.classList.contains('hidden');
-    if (isOpen) {
-      closeMenu();
-    } else {
-      openMenu();
+    const open = (focusIndex = -1) => {
+      closeAll(el);
+      panel.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      el.dataset.open = 'true';
+      openDropdown = el;
+      if (focusIndex >= 0) items[focusIndex]?.focus();
+    };
+
+    const close = () => {
+      panel.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      delete el.dataset.open;
+      if (openDropdown === el) openDropdown = null;
+    };
+
+    controllers.set(el, { trigger, panel, items, open, close });
+
+    el.addEventListener('mouseenter', () => {
+      window.clearTimeout(closeTimer);
+      open();
+    });
+    el.addEventListener('mouseleave', () => {
+      closeTimer = window.setTimeout(close, 150);
+    });
+    panel.addEventListener('mouseenter', () => window.clearTimeout(closeTimer));
+    panel.addEventListener('mouseleave', () => {
+      closeTimer = window.setTimeout(close, 150);
+    });
+
+    trigger.addEventListener('click', (event) => {
+      if (!panel.hidden) {
+        close();
+        return;
+      }
+      open(event.detail === 0 ? 0 : -1);
+    });
+
+    trigger.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        open(0);
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        open(items.length - 1);
+      } else if (event.key === 'Escape') {
+        close();
+        trigger.focus();
+      }
+    });
+
+    panel.addEventListener('keydown', (event) => {
+      const index = items.indexOf(document.activeElement as HTMLAnchorElement);
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(index + 1) % items.length]?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(index - 1 + items.length) % items.length]?.focus();
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        items[0]?.focus();
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        items[items.length - 1]?.focus();
+      } else if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+        trigger.focus();
+      }
+    });
+
+    el.addEventListener('focusout', (event) => {
+      if (!el.contains(event.relatedTarget as Node)) close();
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target as Element | null)?.closest('[data-dropdown]')) closeAll();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (openDropdown) {
+      const controller = controllers.get(openDropdown);
+      controller?.close();
+      controller?.trigger.focus();
     }
   });
 
-  backdrop?.addEventListener('click', closeMenu);
+  // Phone panel
+  const mobileBtn = document.getElementById('mobile-menu-btn') as HTMLButtonElement | null;
+  const mobilePanel = document.getElementById('mobile-menu') as HTMLElement | null;
+  const mobileClose = document.getElementById('mobile-menu-close') as HTMLButtonElement | null;
 
-  // Close when a nav link is tapped
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
+  const openMobile = () => {
+    if (!mobilePanel) return;
+    mobilePanel.hidden = false;
+    mobilePanel.setAttribute('aria-hidden', 'false');
+    mobileBtn?.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    mobileClose?.focus();
+  };
+
+  const closeMobile = () => {
+    if (!mobilePanel) return;
+    mobilePanel.hidden = true;
+    mobilePanel.setAttribute('aria-hidden', 'true');
+    mobileBtn?.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    mobileBtn?.focus();
+  };
+
+  mobileBtn?.addEventListener('click', openMobile);
+  mobileClose?.addEventListener('click', closeMobile);
+  mobilePanel?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMobile));
+
+  mobilePanel?.querySelectorAll<HTMLElement>('[data-accordion]').forEach((accordion) => {
+    const trigger = accordion.querySelector<HTMLButtonElement>('[data-accordion-trigger]');
+    if (!trigger) return;
+    const contentId = trigger.getAttribute('aria-controls');
+    const content = contentId ? document.getElementById(contentId) : null;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!isOpen));
+      accordion.dataset.open = String(!isOpen);
+      if (content) content.hidden = isOpen;
+    });
   });
 
-  // Close on window resize if crossing to desktop
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobilePanel && !mobilePanel.hidden) closeMobile();
+  });
+
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 1024 && !menu?.classList.contains('hidden')) {
-      closeMenu();
-    }
+    if (window.innerWidth >= 1024 && mobilePanel && !mobilePanel.hidden) closeMobile();
   });
 </script>

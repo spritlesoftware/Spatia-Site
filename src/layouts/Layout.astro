@@ -185,6 +185,17 @@ const websiteJsonLd = {
           navbar.classList.toggle('nav-scrolled', window.scrollY > 10);
         }, { passive: true });
       }
+
+      // Re-align anchor targets after images and fonts finish loading.
+      if (window.location.hash) {
+        window.addEventListener('load', () => {
+          try {
+            document.querySelector(window.location.hash)?.scrollIntoView();
+          } catch {
+            // ignore invalid or text-fragment hashes
+          }
+        });
+      }
     </script>
   </body>
 </html>

@@ -11,6 +11,7 @@ interface Chip {
 }
 
 interface Props {
+  id?: string;
   number: string;
   title: string;
   tagline: string;
@@ -25,7 +26,7 @@ interface Props {
   mediaComingSoon?: boolean;
 }
 
-const { number, title, tagline, body, main, chips = [], badge, cta, flip = false, mediaComingSoon = false } = Astro.props;
+const { id, number, title, tagline, body, main, chips = [], badge, cta, flip = false, mediaComingSoon = false } = Astro.props;
 
 const scenes = [...new Set(chips.flatMap((c) => (c.scene ? [c.scene] : [])))];
 
@@ -35,7 +36,7 @@ const badgeTone = {
 };
 ---
 
-<article class="border-t border-sp-border py-14 first:border-t-0 md:py-20">
+<article id={id} class="scroll-mt-28 border-t border-sp-border py-14 first:border-t-0 md:py-20">
   <div
     class:list={[
       'grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12',
