@@ -64,6 +64,27 @@ The 29 November pass implements:
 - Gated PDF kept out of crawler indexes for every robots group.
 - Weekly CI audit workflow.
 
+## Production after deploy
+
+Deployed `f1d5538` and `e3caa3a` (the second fixes hidden-file copying, so `/.well-known/ai.txt` is live).
+
+| Page | Score | Band |
+|---|---:|---|
+| Whitepaper | 97 | Excellent |
+| About | 92 | Excellent |
+| Guides index | 92 | Excellent |
+| Technology | 92 | Excellent |
+| Home | 91 | Excellent |
+| Blog index | 91 | Excellent |
+
+All pages: robots 14/14, llms 6/6, schema 14/14, meta 11/11, content 14/14, signals 6/6, Google AI 19–20/20.
+
+Remaining shared gaps:
+
+- `ai_discovery` 2/3: the four endpoint files are live, but the tool's markdown-negotiation check needs nginx to answer `Accept: text/markdown` with `content-type: text/markdown`.
+- `brand_entity` 6–10/12: homepage title/H1 still say `Spatia Nexa` while Organization says `Spatia`; the other session owns that. Knowledge Graph links are still LinkedIn only.
+- Home/about/blog/guides/technology carry a low-severity `-1` negative signal. The whitepaper has no penalty.
+
 ## Post-change local verification
 
 Built `dist/` and audited it through a temporary public tunnel (the tunnel adds a `noindex` header, which suppresses the Google AI category, so only the other categories are meaningful):
