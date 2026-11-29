@@ -45,6 +45,6 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            sudo cp -r /tmp/spatia-build/dist/* /var/www/spatia-v2/
+            sudo cp -r /tmp/spatia-build/dist/. /var/www/spatia-v2/
             sudo systemctl reload nginx
             rm -rf /tmp/spatia-build
