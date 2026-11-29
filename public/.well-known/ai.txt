@@ -1,0 +1,13 @@
+# ai.txt for spatia.sg
+# AI systems may read and cite the public pages of this site.
+# The gated whitepaper PDF under /downloads/ is not licensed for AI indexing.
+
+User-agent: *
+Allow: /
+Disallow: /downloads/
+Disallow: /whitepaper/thank-you/
+
+Contact: people@spatia.sg
+Canonical: https://www.spatia.sg/
+Sitemap: https://www.spatia.sg/sitemap-index.xml
+LLMs: https://www.spatia.sg/llms.txt

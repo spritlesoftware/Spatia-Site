@@ -154,7 +154,7 @@ export function getStaticPaths() {
       slug: 'mohankumar',
       number: '04',
       role: 'Principal Software Engineer',
-      name: 'Mohan Kumar',
+      name: 'Mohankumar',
       image: MohankumarImg,
       heroImage: LogisticsImg,
       heroTitle: 'Seeing is not understanding.',
@@ -163,10 +163,10 @@ export function getStaticPaths() {
       publishedDate: 'April 2026',
       yearsAtSpatia: '4 years at Spatia',
       linkedin: '#',
-      bio: 'Mohan Kumar is a Principal Software Engineer at Spatia, where he leads the development of the spatial reasoning and perception stack. He works at the intersection of computer vision, probabilistic inference, and real-time systems.',
+      bio: 'Mohankumar is a Principal Software Engineer at Spatia, where he leads the development of the spatial reasoning and perception stack. He works at the intersection of computer vision, probabilistic inference, and real-time systems.',
       openingParagraph: "One of the first engineering problems I worked on seemed straightforward establish raw socket communication with a Universal Robot. The challenge wasn't moving information from one place to another. The challenge was understanding exactly how that information should be interpreted. A small mistake in packing or unpacking data could change everything. The information was there. The understanding wasn't.",
       editorialQuote: "Observation captures moments. Understanding connects those moments together. The physical world isn't a collection of isolated frames it's continuous.",
-      editorialQuoteRef: 'Mohan Kumar, Principal Software Engineer',
+      editorialQuoteRef: 'Mohankumar, Principal Software Engineer',
       articleBody: [
         "I've seen versions of this same problem throughout my career. Information by itself rarely tells the full story. Context does. That's true for people. It's true for software. And increasingly, it's true for autonomous systems. A camera can see a room the less obvious question is whether it understands what it's looking at.",
         "Imagine walking into a warehouse. You immediately recognize pathways, equipment, people, and obstacles. You understand which areas are accessible, which routes are blocked, and which objects matter. You don't consciously calculate any of this it simply happens. Now imagine taking a photograph of that same warehouse. The image contains all the information. But the photograph doesn't understand any of it. That's the difference between seeing and understanding.",
@@ -235,6 +235,24 @@ export function getStaticPaths() {
 
 type Props = { perspective: Perspective; related: RelatedItem[] };
 const { perspective, related } = Astro.props;
+
+const profileUrl = Astro.url.href;
+const profileImage = new URL(perspective.image.src, Astro.site ?? Astro.url).href;
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: profileUrl,
+  mainEntity: {
+    '@type': 'Person',
+    name: perspective.name,
+    jobTitle: perspective.role,
+    description: perspective.bio,
+    image: profileImage,
+    url: profileUrl,
+    worksFor: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+    ...(perspective.linkedin.startsWith('http') ? { sameAs: [perspective.linkedin] } : {}),
+  },
+};
 ---
 
 <Layout
@@ -243,6 +261,9 @@ const { perspective, related } = Astro.props;
   ogImage={perspective.heroImage.src}
   ogType="article"
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </Fragment>
   <Navbar activeLink="humans" />
 
   <!-- Reading progress bar -->
@@ -256,7 +277,7 @@ const { perspective, related } = Astro.props;
     ></div>
   </div>
 
-  <main>
+  <main id="main-content">
     <!-- Section 1: Editorial Hero -->
     <PerspectiveHero
       heroTitle={perspective.heroTitle}

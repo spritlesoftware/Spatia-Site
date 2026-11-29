@@ -7,4 +7,5 @@ public/media/home/assembly-overview.mp4
 .env
 .dev.vars
 .wrangler/
+.playwright-mcp/
 .DS_Store

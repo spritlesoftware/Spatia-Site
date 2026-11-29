@@ -1,0 +1,29 @@
+{
+  "name": "Spatia",
+  "platform": "Spatia Nexa",
+  "url": "https://www.spatia.sg/",
+  "description": "Spatia is the intelligence layer for robots in manufacturing. Its Spatia Nexa platform gives industrial robots CAD-native perception and station-level SOP execution for bin picking, vision-guided robotic inspection and dynamic torque.",
+  "slogan": "OEMs build the arm. Spatia teaches it the job.",
+  "contact": "people@spatia.sg",
+  "location": "Chennai, Tamil Nadu, India",
+  "llms": "https://www.spatia.sg/llms.txt",
+  "llmsFull": "https://www.spatia.sg/llms-full.txt",
+  "keyPages": [
+    "https://www.spatia.sg/about/",
+    "https://www.spatia.sg/technology/",
+    "https://www.spatia.sg/guides/",
+    "https://www.spatia.sg/guides/cad-native-perception/",
+    "https://www.spatia.sg/guides/bin-picking/",
+    "https://www.spatia.sg/guides/vision-guided-inspection/",
+    "https://www.spatia.sg/whitepaper/vision-guided-robotic-quality-inspection/"
+  ],
+  "services": [
+    "Cognitive assembly",
+    "Vision-guided robotic inspection",
+    "Dynamic torque",
+    "Robot integration on ROS 2"
+  ],
+  "compatibleRobots": ["Universal Robots", "Flexiv"],
+  "languages": ["en"],
+  "updated": "2026-11-29"
+}

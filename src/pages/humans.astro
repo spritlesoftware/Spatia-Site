@@ -10,15 +10,42 @@ import ValuesSection from '@components/humans/ValuesSection.astro';
 import TeamPhilosophy from '@components/humans/TeamPhilosophy.astro';
 import StatisticsSection from '@components/humans/StatisticsSection.astro';
 import JoinMissionCTA from '@components/humans/JoinMissionCTA.astro';
+
+const leadership = [
+  { name: 'Balaji', role: 'CEO', slug: 'balaji' },
+  { name: 'Surendran', role: 'CTO & Co-Founder', slug: 'surendran' },
+  { name: 'Prabakaran', role: 'VP Engineering', slug: 'prabakaran' },
+  { name: 'Mohankumar', role: 'Principal Software Engineer', slug: 'mohankumar' },
+];
+
+const peopleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Spatia leadership',
+  itemListElement: leadership.map((person, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Person',
+      name: person.name,
+      jobTitle: person.role,
+      url: `https://www.spatia.sg/perspectives/${person.slug}/`,
+      worksFor: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+    },
+  })),
+};
 ---
 
 <Layout
   title="Humans | Spatia"
   description="Meet the engineers, researchers and builders shaping the future of intelligent machines at Spatia."
 >
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(peopleJsonLd)} />
+  </Fragment>
   <Navbar activeLink="humans" />
 
-  <main>
+  <main id="main-content">
     <HumansHero />
     <LeadershipGrid />
     <FeaturedStory />

@@ -1,0 +1,157 @@
+---
+import GuideShell from '@components/guides/GuideShell.astro';
+
+const title = 'Vision-guided robotic inspection | Spatia';
+const description =
+  'Why a fixed inspection camera hits a ceiling on a live line, what changes when the robot carries the camera, and how to run a pilot. Includes the 100% vs 86% story.';
+
+const faqs = [
+  {
+    q: 'Why not just add more fixed cameras?',
+    a: 'More cameras can cover more angles, but they still compete with operators, fixtures and moving components. A robot-held camera moves the viewpoint to the check point, so the same camera can inspect faces that a fixed view cannot see.',
+  },
+  {
+    q: 'Is robot-held inspection in production?',
+    a: 'The vision side runs on live lines today. The robot-held camera is a proof of concept in our Chennai lab. The whitepaper says exactly what is proven and what is not.',
+  },
+  {
+    q: 'What does the 86% number mean?',
+    a: 'At TVS Lucas, vision alone reached 86% proper SOP on a live operator line. The same AI reached 100% at a fixed Panasonic station. The gap is the line, not the model, and it is why execution matters.',
+  },
+  {
+    q: 'Do I need CAD for inspection?',
+    a: 'For a CAD-native comparison, yes. The design geometry is the reference. The system checks live components against that geometry and flags deviations.',
+  },
+  {
+    q: 'How do I measure an inspection pilot?',
+    a: 'Coverage of the required faces, false accepts and false rejects, cycle time, traceability per component, and recovery when the view is blocked. A demo pass rate on one good component is not enough.',
+  },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Vision-guided robotic inspection',
+  description,
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29',
+  author: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+  publisher: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+  mainEntityOfPage: 'https://www.spatia.sg/guides/vision-guided-inspection/',
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.spatia.sg/' },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.spatia.sg/guides/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Vision-guided robotic inspection',
+      item: 'https://www.spatia.sg/guides/vision-guided-inspection/',
+    },
+  ],
+};
+---
+
+<GuideShell
+  title={title}
+  description={description}
+  label="Application guide"
+  h1="Vision-guided robotic inspection."
+  intro="A fixed camera sees what it was installed to see. A live line changes: an operator stands in the way, the component arrives at a different angle, the light shifts. This guide covers what changes when the robot carries the camera to the check point."
+  updated="29 November 2026"
+  jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd]}
+  faqs={faqs}
+  related={[
+    {
+      title: 'Give the camera an arm',
+      href: '/whitepaper/vision-guided-robotic-quality-inspection/',
+      desc: 'The 12-page whitepaper: the 100% vs 86% story and a pilot checklist.',
+    },
+    {
+      title: 'CAD-native perception, explained',
+      href: '/guides/cad-native-perception/',
+      desc: 'How the design model becomes an explicit 6D pose.',
+    },
+    {
+      title: 'How to evaluate a picking cell',
+      href: '/guides/picking-cell/',
+      desc: 'The full job: see, pick, place, verify and recover.',
+    },
+  ]}
+>
+  <h2>Why a fixed camera hits a ceiling</h2>
+  <h3>The line is the variable</h3>
+  <p>
+    A fixed inspection station is designed around one presentation. That works when the component is always in the same place and nothing blocks the view. A live line is less polite.
+  </p>
+  <ul>
+    <li><strong>Operator occlusion.</strong> A person stands between the camera and the check point.</li>
+    <li><strong>Presentation drift.</strong> The component arrives at a different angle or height.</li>
+    <li><strong>Lighting.</strong> Glare, shadows and ambient light change through the shift.</li>
+    <li><strong>Hidden faces.</strong> The face that needs checking is not facing the camera.</li>
+    <li><strong>Motion.</strong> The check has to happen on a moving line, not a stationary sample.</li>
+  </ul>
+
+  <h2>What changes when the robot carries the camera</h2>
+  <h3>View planning becomes part of the cell</h3>
+  <p>
+    The robot already knows where the component is. It can move the camera to the check point, inspect one face, then move to the next. The view is no longer fixed, so the inspection plan and the robot motion become one problem.
+  </p>
+  <ul>
+    <li><strong>View planning.</strong> The cell decides which faces to inspect and from where.</li>
+    <li><strong>Same camera, more angles.</strong> One camera covers checks that would need several fixed views.</li>
+    <li><strong>Pose is known.</strong> The robot's position gives the inspection a known viewpoint.</li>
+    <li><strong>Execution.</strong> The robot can act on the result: reject, rework or continue.</li>
+  </ul>
+
+  <h2>The 100% vs 86% story</h2>
+  <p>
+    Through Seewise.AI, the same vision AI reached 100% SOP accuracy on Panasonic mixer-grinder assembly at a fixed station. On a live operator line at TVS Lucas, it reached 86%.
+  </p>
+  <p>
+    The model was not the problem. The line was. A worker's body blocked the view. Components arrived at a different angle each time. Vision-only had reached its honest ceiling.
+  </p>
+  <p>
+    That is the case for robot-held inspection: not a better model, but a better viewpoint and an execution layer that can act on what the camera sees. The robot-held camera is a proof of concept in the Spatia lab in Chennai. The vision side is already on live lines.
+  </p>
+
+  <h2>What to measure in a pilot</h2>
+  <ul>
+    <li><strong>Face coverage.</strong> Which required faces were actually inspected, not just visible.</li>
+    <li><strong>False accepts.</strong> A bad component passed as good. This is the expensive error.</li>
+    <li><strong>False rejects.</strong> A good component flagged. This is the friction error.</li>
+    <li><strong>Cycle time.</strong> The inspection has to fit the line, not stop it.</li>
+    <li><strong>Traceability.</strong> A per-component record of what was checked and what was found.</li>
+    <li><strong>Recovery.</strong> What happens when the view is blocked or the component is out of position.</li>
+  </ul>
+
+  <h2>What a good pilot looks like</h2>
+  <ul>
+    <li>One component, one check plan, one shift.</li>
+    <li>Include the worst lighting and the busiest operator position.</li>
+    <li>Include at least one blocked view and one out-of-position component.</li>
+    <li>Agree the pass/fail definition before the pilot, including the false-accept limit.</li>
+    <li>Measure coverage per face, not a single pass rate.</li>
+    <li>Decide the next step: scale, fix or stop.</li>
+  </ul>
+  <p>
+    The full argument, the decision table and the pilot checklist are in
+    <a href="/whitepaper/vision-guided-robotic-quality-inspection/">Give the camera an arm</a>.
+    For the perception layer, read
+    <a href="/guides/cad-native-perception/">CAD-native perception, explained</a>.
+  </p>
+</GuideShell>

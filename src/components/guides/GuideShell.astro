@@ -1,0 +1,216 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Navbar from '@components/shared/Navbar.astro';
+import Footer from '@components/shared/Footer.astro';
+
+interface Faq {
+  q: string;
+  a: string;
+}
+
+interface Related {
+  title: string;
+  href: string;
+  desc: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  label: string;
+  h1: string;
+  intro: string;
+  updated: string;
+  jsonLd: object[];
+  faqs: Faq[];
+  related?: Related[];
+}
+
+const { title, description, label, h1, intro, updated, jsonLd, faqs, related = [] } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <Fragment slot="head">
+    {jsonLd.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </Fragment>
+  <Navbar />
+  <main id="main-content" class="bg-white">
+    <section class="pt-36 pb-12 lg:pt-44">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <p class="section-label mb-4 reveal">{label}</p>
+        <h1
+          class="font-inter font-bold leading-[1.05] tracking-[-0.03em] text-sp-heading reveal reveal-delay-1"
+          style="font-size: clamp(38px, 5.4vw, 62px);"
+        >
+          {h1}
+        </h1>
+        <p class="mt-6 max-w-[760px] text-[18px] leading-[1.75] text-sp-body reveal reveal-delay-2">
+          {intro}
+        </p>
+        <p class="mt-5 text-[14px] text-sp-body/70">Last updated {updated}</p>
+      </div>
+    </section>
+
+    <section class="pb-4">
+      <div class="guide-body max-w-[1040px] mx-auto px-8">
+        <slot />
+      </div>
+    </section>
+
+    <section class="py-16 lg:py-20">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <h2 class="font-inter font-bold leading-[1.12] tracking-[-0.02em] text-sp-heading" style="font-size: clamp(26px, 3vw, 36px);">
+          Common questions
+        </h2>
+        <div class="mt-4 max-w-[760px]">
+          {faqs.map((faq, i) => (
+            <details class="guide-faq group border-b border-sp-border" open={i === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[18px] font-semibold text-sp-heading">
+                {faq.q}
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-sp-border text-sp-green transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </summary>
+              <p class="max-w-[44rem] pb-6 text-[17px] leading-[1.7] text-sp-body">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {related.length > 0 && (
+      <section class="border-t border-sp-border py-14 lg:py-16">
+        <div class="max-w-[1040px] mx-auto px-8">
+          <h2 class="font-inter font-bold leading-[1.12] tracking-[-0.02em] text-sp-heading" style="font-size: clamp(24px, 2.6vw, 32px);">
+            Related guides
+          </h2>
+          <div class="mt-6 grid gap-4 md:grid-cols-3">
+            {related.map((item) => (
+              <a href={item.href} class="group rounded-[18px] border border-sp-border bg-white p-5 transition-colors hover:border-sp-green/40">
+                <span class="block text-[17px] font-semibold leading-snug text-sp-heading group-hover:text-sp-green">{item.title}</span>
+                <span class="mt-2 block text-[14px] leading-[1.6] text-sp-body/75">{item.desc}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="py-16 md:py-24">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <div class="rounded-[20px] p-8 md:p-12" style="background-color: #0F4A46;">
+          <h2 class="font-inter font-bold leading-[1.1] tracking-[-0.02em] text-white" style="font-size: clamp(26px, 3vw, 40px);">
+            Bring your component. We will show you.
+          </h2>
+          <p class="mt-3 max-w-[560px] text-[17px] leading-[1.7]" style="color: #dbe7e5;">
+            Send the CAD, or visit the Experience Centre in Chennai. We will run your component on the robot with you.
+          </p>
+          <a
+            href="/contact/"
+            class="mt-7 inline-flex h-[46px] items-center justify-center rounded-md px-6 text-[15px] font-semibold"
+            style="background-color: #ffffff; color: #0F4A46;"
+          >
+            Book a visit
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .guide-body :global(h2) {
+    margin: 3.5rem 0 1rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #0E1114;
+  }
+
+  .guide-body :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .guide-body :global(h3) {
+    margin: 2rem 0 0.6rem;
+    font-size: 20px;
+    font-weight: 600;
+    color: #0E1114;
+  }
+
+  .guide-body :global(p) {
+    max-width: 760px;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3F4A4A;
+  }
+
+  .guide-body :global(p + p) {
+    margin-top: 1rem;
+  }
+
+  .guide-body :global(ul) {
+    max-width: 760px;
+    margin: 1rem 0 0;
+    padding-left: 1.5rem;
+    list-style: disc;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #3F4A4A;
+  }
+
+  .guide-body :global(li + li) {
+    margin-top: 0.4rem;
+  }
+
+  .guide-body :global(a) {
+    font-weight: 600;
+    color: #0F7A69;
+    text-underline-offset: 4px;
+  }
+
+  .guide-body :global(a:hover) {
+    text-decoration: underline;
+  }
+
+  .guide-body :global(table) {
+    width: 100%;
+    margin-top: 1.25rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #0E1114;
+  }
+
+  .guide-body :global(th),
+  .guide-body :global(td) {
+    border-bottom: 1px solid #E6E6EA;
+    padding: 14px;
+    vertical-align: top;
+  }
+
+  .guide-body :global(thead th) {
+    background: #F6F3EA;
+    color: #0F4A46;
+    font-weight: 600;
+  }
+
+  .guide-body :global(tbody td:first-child) {
+    font-weight: 600;
+    color: #0F4A46;
+  }
+
+  .guide-body :global(.table-wrap) {
+    overflow-x: auto;
+  }
+
+  .guide-faq summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

@@ -1,0 +1,46 @@
+{
+  "name": "Spatia",
+  "description": "CAD-native perception and station-level SOP execution for industrial robots.",
+  "capabilities": [
+    "cognitive assembly",
+    "bin picking",
+    "vision-guided robotic inspection",
+    "dynamic torque",
+    "CAD-native 6D pose estimation",
+    "robot integration on ROS 2",
+    "bring-your-own-robot deployment"
+  ],
+  "provider": {
+    "name": "Spatia",
+    "url": "https://www.spatia.sg/",
+    "contact": "people@spatia.sg"
+  },
+  "services": [
+    {
+      "name": "Cognitive Assembly",
+      "description": "Pick and place from the CAD model. The robot locates and handles components without training data or a fixture per component.",
+      "url": "https://www.spatia.sg/#cognitive-assembly"
+    },
+    {
+      "name": "Vision-Guided Robotic Inspection",
+      "description": "The robot carries the camera to each check point and compares live components against their design geometry, including on moving parts.",
+      "url": "https://www.spatia.sg/#vision-inspection"
+    },
+    {
+      "name": "Dynamic Torque",
+      "description": "Robot-applied and measured fastening for safety-critical, multi-fastener assembly steps.",
+      "url": "https://www.spatia.sg/technology/"
+    },
+    {
+      "name": "Experience Centre",
+      "description": "Run your own component and CAD model on real hardware in Chennai, India, in person or in a live remote session.",
+      "url": "https://www.spatia.sg/experience-centre/"
+    }
+  ],
+  "platform": {
+    "name": "Spatia Nexa",
+    "description": "CAD-native perception and station-level SOP execution on ROS 2, built for bring-your-own-robot deployments.",
+    "compatibleRobots": ["Universal Robots", "Flexiv"]
+  },
+  "updated": "2026-11-29"
+}

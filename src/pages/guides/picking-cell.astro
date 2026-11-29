@@ -33,10 +33,25 @@ const techArticle = {
   description:
     "A buyer's guide to picking cells: the full job, vision vs execution, fixed fixtures vs flexible picking, manual vs robot torque, and how to run a pilot.",
   datePublished: '2026-11-24',
-  dateModified: '2026-11-24',
+  dateModified: '2026-11-29',
   author: { '@type': 'Organization', name: 'Spatia' },
   publisher: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
   mainEntityOfPage: 'https://www.spatia.sg/guides/picking-cell/',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.spatia.sg/' },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.spatia.sg/guides/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'How to evaluate a picking cell',
+      item: 'https://www.spatia.sg/guides/picking-cell/',
+    },
+  ],
 };
 
 const faqJsonLd = {
@@ -56,11 +71,12 @@ const faqJsonLd = {
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(techArticle)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
     <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
   </Fragment>
   <Navbar />
 
-  <main class="bg-white">
+  <main id="main-content" class="bg-white">
     <section class="pt-36 pb-12 lg:pt-44">
       <div class="max-w-[1040px] mx-auto px-8">
         <p class="section-label mb-4 reveal">Buyer guide</p>
@@ -73,7 +89,7 @@ const faqJsonLd = {
         <p class="mt-6 max-w-[720px] text-[18px] leading-[1.75] text-sp-body reveal reveal-delay-2">
           A picking cell is judged over a shift, not a demo. The robot has to find the part, pick it, place it correctly and recover when something goes wrong. This guide covers the decisions that matter.
         </p>
-        <p class="mt-5 text-[14px] text-sp-body/70">Last updated 24 November 2026</p>
+        <p class="mt-5 text-[14px] text-sp-body/70">Last updated 29 November 2026</p>
       </div>
     </section>
 
@@ -240,6 +256,28 @@ const faqJsonLd = {
               <p class="max-w-[44rem] pb-6 text-[17px] leading-[1.7] text-sp-body">{f.a}</p>
             </details>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-sp-border py-14 md:py-16">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <h2 class="font-inter font-bold leading-[1.15] tracking-[-0.02em] text-sp-heading" style="font-size: clamp(24px, 2.6vw, 32px);">
+          Related guides
+        </h2>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <a href="/guides/cad-native-perception/" class="group rounded-[18px] border border-sp-border bg-white p-5 transition-colors hover:border-sp-green/40">
+            <span class="block text-[17px] font-semibold leading-snug text-sp-heading group-hover:text-sp-green">CAD-native perception, explained</span>
+            <span class="mt-2 block text-[14px] leading-[1.6] text-sp-body/75">How a design model becomes an explicit 6D pose.</span>
+          </a>
+          <a href="/guides/bin-picking/" class="group rounded-[18px] border border-sp-border bg-white p-5 transition-colors hover:border-sp-green/40">
+            <span class="block text-[17px] font-semibold leading-snug text-sp-heading group-hover:text-sp-green">Bin picking without the training data</span>
+            <span class="mt-2 block text-[14px] leading-[1.6] text-sp-body/75">The stack, the trade-offs and the pilot numbers.</span>
+          </a>
+          <a href="/guides/vision-guided-inspection/" class="group rounded-[18px] border border-sp-border bg-white p-5 transition-colors hover:border-sp-green/40">
+            <span class="block text-[17px] font-semibold leading-snug text-sp-heading group-hover:text-sp-green">Vision-guided robotic inspection</span>
+            <span class="mt-2 block text-[14px] leading-[1.6] text-sp-body/75">What changes when the robot carries the camera.</span>
+          </a>
         </div>
       </div>
     </section>

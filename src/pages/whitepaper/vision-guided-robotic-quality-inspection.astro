@@ -9,7 +9,7 @@ import balajiImg from '../../assets/Balaji.png';
 import mohanImg from '../../assets/Mohankumar.jpg';
 import coverImg from '../../assets/cover-give-the-camera-an-arm.png';
 
-const title = 'Vision-guided robotic quality inspection whitepaper | Spatia';
+const title = 'Give the camera an arm: vision-guided inspection | Spatia';
 const description =
   'Our vision AI reached 86% on a live line. The model was not the problem. Free 12-page whitepaper on robot-held camera inspection, with a decision table and pilot checklist.';
 
@@ -75,12 +75,22 @@ const articleJsonLd = {
   headline: WHITEPAPER.title,
   description,
   author: [
-    { '@type': 'Person', name: 'Balaji', jobTitle: 'Founder, Spatia' },
-    { '@type': 'Person', name: 'Mohankumar', jobTitle: 'Robotics AI Engineer, Spatia' },
+    {
+      '@type': 'Person',
+      name: 'Balaji D Loganathan',
+      jobTitle: 'Founder, Spatia',
+      url: 'https://www.spatia.sg/perspectives/balaji/',
+    },
+    {
+      '@type': 'Person',
+      name: 'Mohankumar',
+      jobTitle: 'Robotics AI Engineer, Spatia',
+      url: 'https://www.spatia.sg/perspectives/mohankumar/',
+    },
   ],
   publisher: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
   datePublished: '2026-11-28',
-  dateModified: '2026-11-28',
+  dateModified: '2026-11-29',
   mainEntityOfPage:
     'https://www.spatia.sg/whitepaper/vision-guided-robotic-quality-inspection/',
   inLanguage: 'en',
@@ -116,6 +126,30 @@ const faqJsonLd = {
     acceptedAnswer: { '@type': 'Answer', text: faq.a },
   })),
 };
+
+const videoTranscript =
+  'A Flexiv Rizon 4s carries a camera around a real engine block. The system counts bolts, ports and studs face by face. This is a proof of concept from the Spatia lab in Chennai.';
+
+const videoJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'A Flexiv Rizon 4s carries the camera around a real engine block',
+  description:
+    'A Flexiv Rizon 4s moves a camera around a real engine block. The system finds and counts bolts, ports and studs face by face.',
+  thumbnailUrl: 'https://www.spatia.sg/whitepaper/engine-demo-poster.jpg',
+  uploadDate: '2026-11-28',
+  contentUrl: 'https://www.spatia.sg/whitepaper/engine-demo-loop.mp4',
+  transcript: videoTranscript,
+  publisher: {
+    '@type': 'Organization',
+    name: 'Spatia',
+    url: 'https://www.spatia.sg',
+  },
+  isPartOf: {
+    '@type': 'WebPage',
+    '@id': 'https://www.spatia.sg/whitepaper/vision-guided-robotic-quality-inspection/',
+  },
+};
 ---
 
 <Layout
@@ -131,8 +165,9 @@ const faqJsonLd = {
   <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(videoJsonLd)} />
 
-  <main>
+  <main id="main-content">
     <!-- Hero -->
     <section class="bg-white pb-14 pt-24 md:pb-20 md:pt-24">
       <div class="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-16">
@@ -144,10 +179,14 @@ const faqJsonLd = {
               class="font-bold leading-[1.06] tracking-[-0.035em] text-sp-heading"
               style="font-size: clamp(34px, 4.2vw, 58px);"
             >
-              Our vision AI reached 86%. The model was not the problem.
+              Give the camera an arm.
             </h1>
 
-            <p class="mt-6 max-w-[600px] text-[17px] leading-[1.7] text-sp-body md:text-[18px]">
+            <p class="mt-6 max-w-[600px] text-[20px] font-semibold leading-[1.4] text-sp-heading md:text-[22px]">
+              Our vision AI reached 86% on a live line. The model was not the problem.
+            </p>
+
+            <p class="mt-5 max-w-[600px] text-[17px] leading-[1.7] text-sp-body md:text-[18px]">
               On a live rotor line, the AI could not see what it needed to see. A worker's body was in the way. Parts came in at a different angle each time.
             </p>
             <p class="mt-4 max-w-[600px] text-[17px] leading-[1.7] text-sp-body md:text-[18px]">
@@ -156,6 +195,14 @@ const faqJsonLd = {
 
             <p class="mt-6 font-mono text-[12.5px] leading-[1.6] tracking-[0.02em] text-sp-body/60">
               12 pages · 15-minute read · For plant heads, quality heads and system integrators
+            </p>
+
+            <p class="mt-4 text-[14px] leading-[1.6] text-sp-body/75">
+              By
+              <a href="/perspectives/balaji/" class="font-semibold text-sp-green underline-offset-4 hover:underline">Balaji D Loganathan</a>
+              and
+              <a href="/perspectives/mohankumar/" class="font-semibold text-sp-green underline-offset-4 hover:underline">Mohankumar</a>
+              · Published 28 November 2026 · Updated 29 November 2026
             </p>
 
             <!-- Cover -->
@@ -252,6 +299,16 @@ const faqJsonLd = {
         <p class="mt-5 max-w-[780px] text-[14px] leading-[1.65] text-sp-body/70">
           A Flexiv Rizon 4s carries the camera around a real engine block. Bolts, ports and studs found and counted, face by face. Proof of concept, Spatia lab, Chennai.
         </p>
+
+        <details class="mt-5 max-w-[780px] border-t border-sp-border pt-4">
+          <summary class="cursor-pointer list-none text-[14px] font-semibold text-sp-heading">
+            Read the transcript
+            <span class="ml-1 text-sp-green" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 text-[14px] leading-[1.7] text-sp-body/75">
+            {videoTranscript}
+          </p>
+        </details>
       </div>
     </section>
 
@@ -386,17 +443,14 @@ const faqJsonLd = {
     <section class="bg-white py-16 md:py-24">
       <div class="mx-auto max-w-[900px] px-4 sm:px-8 lg:px-16">
         <h2 class="font-bold leading-[1.1] tracking-[-0.03em] text-sp-heading" style="font-size: clamp(30px, 3.4vw, 46px);">
-          Questions
+          Frequently asked questions
         </h2>
 
         <div class="mt-8 border-t border-sp-border">
           {faqs.map((faq) => (
             <details class="group border-b border-sp-border py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] font-semibold tracking-[-0.01em] text-sp-heading [&::-webkit-details-marker]:hidden">
-                <span>{faq.q}</span>
-                <span class="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-sp-border text-[18px] text-sp-green transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
-                  +
-                </span>
+              <summary class="faq-summary flex cursor-pointer list-none items-center justify-between gap-6 text-[18px] font-semibold tracking-[-0.01em] text-sp-heading">
+                {faq.q}
               </summary>
               <p class="mt-3 max-w-[760px] text-[16.5px] leading-[1.7] text-sp-body/75">
                 <Fragment set:html={faqHtml(faq.a)} />
@@ -410,6 +464,31 @@ const faqJsonLd = {
 
   <Footer />
 </Layout>
+
+<style>
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-summary::after {
+    content: '+' / '';
+    display: flex;
+    height: 1.75rem;
+    width: 1.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--sp-border, #e6e6ea);
+    border-radius: 9999px;
+    color: #01ac95;
+    font-size: 18px;
+    transition: transform 200ms ease;
+  }
+
+  details[open] .faq-summary::after {
+    transform: rotate(45deg);
+  }
+</style>
 
 <script>
   const demoVideo = document.querySelector<HTMLVideoElement>('[data-demo-video]');

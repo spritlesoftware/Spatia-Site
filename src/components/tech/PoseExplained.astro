@@ -10,9 +10,9 @@ const pose = [
 
 const causes = [
   { title: 'Calibration', body: 'The camera-to-robot transform has drifted, so a correct pose lands in the wrong place.' },
-  { title: 'Occlusion', body: 'Other parts hide too much of the target for a reliable match.' },
+  { title: 'Occlusion', body: 'Other components hide too much of the target for a reliable match.' },
   { title: 'Lighting', body: 'Glare or poor depth return degrades what the camera sees.' },
-  { title: 'Grasp', body: 'The grasp offset or gripper geometry does not suit the part.' },
+  { title: 'Grasp', body: 'The grasp offset or gripper geometry does not suit the workpiece.' },
 ];
 ---
 
@@ -32,7 +32,7 @@ const causes = [
         Six numbers, not a confidence score.
       </h2>
       <p class="reveal mb-10 max-w-[34rem] text-[17px] leading-[1.7] text-white/65">
-        A 6D pose is the part’s position along three axes and its rotation about each of them.
+        A 6D pose is the object’s position along three axes and its rotation about each of them.
         It is an explicit, checkable value that motion planning can use directly.
       </p>
 

@@ -1,0 +1,159 @@
+---
+import GuideShell from '@components/guides/GuideShell.astro';
+
+const title = 'CAD-native perception, explained | Spatia';
+const description =
+  'How CAD-native perception turns a design model into robot perception: synthetic reference views, 6D pose, no training data, and the limits to check before a pilot.';
+
+const faqs = [
+  {
+    q: 'What does CAD-native perception mean?',
+    a: 'It means the CAD model is the source of truth. The system renders reference views from the geometry and matches the live camera frame against them, instead of learning the component from a dataset of labelled photos.',
+  },
+  {
+    q: 'Do I need to collect or label images?',
+    a: 'No. A new component needs its CAD model. There is no photo collection, labelling or training run.',
+  },
+  {
+    q: 'Does it work with any robot?',
+    a: 'The perception layer is built for BYOR on ROS 2 and validated on Universal Robots and Flexiv. It sits between the camera and motion planning, so the robot brand is a configuration question, not a rewrite.',
+  },
+  {
+    q: 'What happens when the CAD model is wrong?',
+    a: 'The CAD is the reference, so a wrong model produces a wrong target. Check revision control and tolerance before the pilot. The system can flag a mismatch, but it cannot invent geometry that is not in the file.',
+  },
+  {
+    q: 'Is zero-shot pose estimation in production?',
+    a: 'Zero-shot pose estimation is validated in simulation, and real-rig validation is in progress. The wider platform is built for BYOR on ROS 2 and validated on UR and Flexiv. We share results as they are measured.',
+  },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'CAD-native perception, explained',
+  description,
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29',
+  author: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+  publisher: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+  mainEntityOfPage: 'https://www.spatia.sg/guides/cad-native-perception/',
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.spatia.sg/' },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.spatia.sg/guides/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'CAD-native perception',
+      item: 'https://www.spatia.sg/guides/cad-native-perception/',
+    },
+  ],
+};
+---
+
+<GuideShell
+  title={title}
+  description={description}
+  label="Technology guide"
+  h1="CAD-native perception, explained."
+  intro="Most robot vision learns a component from images. CAD-native perception starts from the model you already have. That changes the setup, the changeover and the failure modes."
+  updated="29 November 2026"
+  jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd]}
+  faqs={faqs}
+  related={[
+    {
+      title: 'Bin picking without the training data',
+      href: '/guides/bin-picking/',
+      desc: 'The application: what makes a bin hard and how to run a pilot.',
+    },
+    {
+      title: 'Vision-guided robotic inspection',
+      href: '/guides/vision-guided-inspection/',
+      desc: 'What changes when the robot carries the camera to the check point.',
+    },
+    {
+      title: 'How to evaluate a picking cell',
+      href: '/guides/picking-cell/',
+      desc: 'The full job: see, pick, place, verify and recover.',
+    },
+  ]}
+>
+  <h2>What CAD-native perception means</h2>
+  <p>
+    A CAD-native system uses the design model as its reference. It renders synthetic views from the geometry, then matches what the camera sees against those views to estimate the component's 6D pose: its position along three axes and its rotation about each of them.
+  </p>
+  <p>
+    That is different from learned vision, where the system is shown many labelled images of a component and trained to recognise it. The CAD route moves the effort from data collection to geometry, and it gives the robot an explicit, checkable value instead of a confidence score.
+  </p>
+
+  <h2>How it works</h2>
+  <h3>The five stages</h3>
+  <ol class="mt-4 max-w-[760px] list-decimal pl-6 text-[17px] leading-[1.75] text-sp-body">
+    <li><strong>Ingest the CAD.</strong> Spatia Nexa reads the geometry and renders 600 to 1,000 synthetic reference views automatically. No photos, labels or training run.</li>
+    <li><strong>Sense the scene.</strong> An RGB-D camera captures colour and depth over the bin, tray or conveyor. Depth gives the system real geometry to compare, not only pixels.</li>
+    <li><strong>Locate the component.</strong> The live frame is matched against the CAD references to estimate the exact 6D pose of each visible workpiece.</li>
+    <li><strong>Plan and act.</strong> Hand-eye calibration carries the pose into the robot frame. The grasp offset becomes a target, and inverse kinematics with collision checks produce a reachable path.</li>
+    <li><strong>Verify.</strong> The station checks the result, so a missed pick or a bad placement points to the stage that caused it.</li>
+  </ol>
+
+  <h2>What changes on the line</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Trained vision</th><th>CAD-native perception</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>New component</td><td>Collect and label images, retrain, test</td><td>Load the CAD, generate references, run</td></tr>
+        <tr><td>Changeover</td><td>A new dataset and a new model</td><td>A new model file, same pipeline</td></tr>
+        <tr><td>Output</td><td>A class and a confidence score</td><td>An explicit 6D pose</td></tr>
+        <tr><td>Failure diagnosis</td><td>Often a black box</td><td>Traceable to calibration, occlusion, lighting or grasp</td></tr>
+        <tr><td>Best fit</td><td>Stable, high-volume components with good data</td><td>Mixed components, new SKUs, CAD-rich environments</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Where it still hits limits</h2>
+  <h3>The physical limits</h3>
+  <p>
+    CAD-native perception is not magic. The same physical problems still apply, and a pilot should test them honestly.
+  </p>
+  <ul>
+    <li><strong>Occlusion.</strong> If most of the component is hidden, there may not be enough visible geometry for a reliable match.</li>
+    <li><strong>Shine and transparency.</strong> Polished metal, clear plastic and dark surfaces can degrade the depth frame. Lighting and camera choice matter.</li>
+    <li><strong>CAD quality.</strong> A simplified or outdated model produces a pose for the wrong geometry. Revision control is part of the deployment.</li>
+    <li><strong>Calibration.</strong> A drifted camera-to-robot transform lands a correct pose in the wrong place.</li>
+    <li><strong>Grasp.</strong> Perception can find the component and still fail if the gripper cannot reach it or the grasp offset is wrong.</li>
+  </ul>
+
+  <h2>How to evaluate it</h2>
+  <ul>
+    <li>Bring the real component, not a clean sample, and bring several presentation angles.</li>
+    <li>Test a full bin and an almost empty bin.</li>
+    <li>Include the worst lighting on the line, not the demo light.</li>
+    <li>Ask for the pose error in millimetres and degrees, not a pass rate alone.</li>
+    <li>Ask what happens when the CAD revision and the physical component disagree.</li>
+  </ul>
+
+  <h2>Why "no training data" matters</h2>
+  <p>
+    The value is not that training is difficult. It is that every new component and every engineering change restarts the data cycle in a learned system. A CAD-native pipeline collapses that into a file load, which changes how quickly a line can take on a new SKU.
+  </p>
+  <p>
+    The honest caveat: a CAD model is still an input that has to be right. The system removes the dataset, not the engineering discipline.
+  </p>
+</GuideShell>

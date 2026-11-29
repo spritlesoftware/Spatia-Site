@@ -1,0 +1,231 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Navbar from '@components/shared/Navbar.astro';
+import Footer from '@components/shared/Footer.astro';
+
+const siteBase = 'https://www.spatia.sg';
+const description =
+  'Spatia is the intelligence layer for robots in manufacturing. We build CAD-native perception and station-level SOP execution so a robot can take a CAD model and do the job.';
+
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Spatia',
+  description,
+  url: `${siteBase}/about/`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'Spatia',
+    url: siteBase,
+    logo: `${siteBase}/logo-spatia.png`,
+    description,
+    slogan: 'OEMs build the arm. Spatia teaches it the job.',
+    knowsAbout: [
+      'spatial intelligence',
+      'physical AI',
+      'industrial robotics',
+      'CAD-native perception',
+      'bin picking',
+      'vision guided robotic inspection',
+      'dynamic torque',
+      'robot manipulation',
+      'SOP execution',
+      'ROS 2',
+    ],
+    sameAs: [
+      'https://www.linkedin.com/showcase/spatia-intelligence/',
+      'https://www.instagram.com/spatia.sg/',
+      'https://www.youtube.com/@spatia.intelligence',
+    ],
+    founder: [
+      { '@type': 'Person', name: 'Balaji D Loganathan', url: `${siteBase}/perspectives/balaji/` },
+      { '@type': 'Person', name: 'Surendran', url: `${siteBase}/perspectives/surendran/` },
+    ],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: 'people@spatia.sg',
+      availableLanguage: 'en',
+    },
+  },
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteBase}/` },
+    { '@type': 'ListItem', position: 2, name: 'About', item: `${siteBase}/about/` },
+  ],
+};
+
+const beliefs = [
+  {
+    title: 'The CAD is the source of truth',
+    body: 'Every component already has a design model. We use it instead of relearning the component from a pile of labelled images.',
+  },
+  {
+    title: 'Perception is not enough',
+    body: 'Knowing where something is does not finish the job. The robot has to place it, press it, fasten it and verify the result.',
+  },
+  {
+    title: 'Bring your own robot',
+    body: 'Manufacturers should not have to replace a working arm to get better perception. Spatia runs on ROS 2 and is validated on UR and Flexiv.',
+  },
+];
+---
+
+<Layout
+  title="About Spatia | The intelligence layer for robots"
+  description={description}
+  ogTitle="About Spatia"
+  ogDescription="The intelligence layer for robots in manufacturing. CAD-native perception and station-level execution."
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(aboutJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
+  </Fragment>
+  <Navbar />
+  <main id="main-content" class="bg-white">
+    <!-- Hero -->
+    <section class="pt-36 pb-16 lg:pt-44 lg:pb-20">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <p class="section-label mb-4 reveal">About Spatia</p>
+        <h1
+          class="font-inter font-bold leading-[1.04] tracking-[-0.035em] text-sp-heading reveal reveal-delay-1"
+          style="font-size: clamp(42px, 6vw, 76px);"
+        >
+          We teach robots the job.
+        </h1>
+        <p class="mt-6 max-w-[760px] text-[19px] leading-[1.75] text-sp-body reveal reveal-delay-2">
+          Spatia is the intelligence layer for robots in manufacturing. OEMs build the arm. Spatia gives it CAD-native perception, station-level SOP execution and the ability to finish the last inch.
+        </p>
+        <p class="mt-4 max-w-[760px] text-[17px] leading-[1.75] text-sp-body/80">
+          We are based in Chennai, India, and we run a live Experience Centre where manufacturers bring a component and its CAD model and watch it run on real hardware.
+        </p>
+      </div>
+    </section>
+
+    <!-- Beliefs -->
+    <section class="border-t border-sp-border py-16 lg:py-24">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <p class="section-label mb-4">What we believe</p>
+        <h2
+          class="font-inter font-bold leading-[1.12] tracking-[-0.025em] text-sp-heading"
+          style="font-size: clamp(30px, 3.6vw, 46px);"
+        >
+          Understanding before action.
+        </h2>
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {beliefs.map((belief, i) => (
+            <article class="rounded-[20px] border border-sp-border bg-white p-6 reveal" style={`transition-delay:${i * 100}ms`}>
+              <h3 class="text-[19px] font-semibold leading-snug text-sp-heading">{belief.title}</h3>
+              <p class="mt-3 text-[15.5px] leading-[1.7] text-sp-body">{belief.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section class="bg-[#F6F3EA] py-16 lg:py-24">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <p class="section-label mb-4">The proof</p>
+        <h2
+          class="font-inter font-bold leading-[1.12] tracking-[-0.025em] text-sp-heading"
+          style="font-size: clamp(30px, 3.6vw, 46px);"
+        >
+          Built on work already on the line.
+        </h2>
+        <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="font-inter text-[44px] font-bold leading-none tracking-[-0.04em] text-sp-heading">100%</p>
+            <p class="mt-3 text-[15px] leading-[1.6] text-sp-body">SOP accuracy on Panasonic mixer-grinder assembly, with vision.</p>
+          </div>
+          <div>
+            <p class="font-inter text-[44px] font-bold leading-none tracking-[-0.04em] text-sp-heading">86%</p>
+            <p class="mt-3 text-[15px] leading-[1.6] text-sp-body">The honest vision-only ceiling at TVS Lucas. The reason execution matters.</p>
+          </div>
+          <div>
+            <p class="font-inter text-[44px] font-bold leading-none tracking-[-0.04em] text-sp-heading">3,500+</p>
+            <p class="mt-3 text-[15px] leading-[1.6] text-sp-body">Conversations with manufacturers through Seewise.AI.</p>
+          </div>
+          <div>
+            <p class="font-inter text-[44px] font-bold leading-none tracking-[-0.04em] text-sp-heading">17+</p>
+            <p class="mt-3 text-[15px] leading-[1.6] text-sp-body">Years of software delivery behind the team, through Spritle Software.</p>
+          </div>
+        </div>
+        <p class="mt-8 max-w-[760px] text-[15px] leading-[1.7] text-sp-body/75">
+          Seewise.AI live deployments include Panasonic, TVS Lucas, Hyundai, KEC, Airbus and Yamaha. Spatia is the default distributor for Flexiv in India, and the platform is built for BYOR on ROS 2 and validated on UR and Flexiv.
+        </p>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="py-16 lg:py-24">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div>
+            <p class="section-label mb-4">The team</p>
+            <h2
+              class="font-inter font-bold leading-[1.12] tracking-[-0.025em] text-sp-heading"
+              style="font-size: clamp(30px, 3.6vw, 46px);"
+            >
+              Engineers who have shipped.
+            </h2>
+            <p class="mt-5 text-[16px] leading-[1.75] text-sp-body">
+              Spatia is built by the team behind Spritle Software, with 17+ years of software delivery and deep experience in industrial automation.
+            </p>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="/humans/" class="inline-flex h-11 items-center rounded-xl border border-sp-border px-5 text-[15px] font-semibold text-sp-heading transition-colors hover:border-sp-green">
+                Meet the team
+              </a>
+              <a href="/perspectives/balaji/" class="inline-flex h-11 items-center rounded-xl border border-sp-border px-5 text-[15px] font-semibold text-sp-heading transition-colors hover:border-sp-green">
+                Leadership perspectives
+              </a>
+            </div>
+          </div>
+          <div class="rounded-[24px] border border-sp-border bg-[#F8FAFA] p-7">
+            <h3 class="text-[18px] font-semibold text-sp-heading">Where we work</h3>
+            <p class="mt-3 text-[15.5px] leading-[1.7] text-sp-body">
+              Chennai, Tamil Nadu, India. The Experience Centre is live and runs customer components on real hardware, in person or in a live remote session.
+            </p>
+            <p class="mt-5 text-[15.5px] leading-[1.7] text-sp-body">
+              For partnerships, press or a visit, write to
+              <a href="mailto:people@spatia.sg" class="font-semibold text-sp-green underline-offset-4 hover:underline">people@spatia.sg</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="pb-20 lg:pb-28">
+      <div class="max-w-[1040px] mx-auto px-8">
+        <div class="rounded-[24px] p-8 md:p-12" style="background-color: #0F4A46;">
+          <h2 class="font-inter font-bold leading-[1.1] tracking-[-0.02em] text-white" style="font-size: clamp(28px, 3vw, 42px);">
+            Bring your component. We will show you.
+          </h2>
+          <p class="mt-3 max-w-[580px] text-[17px] leading-[1.7]" style="color: #dbe7e5;">
+            Send the CAD, or visit the Experience Centre in Chennai. We will run your component on the robot with you.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="/contact/" class="inline-flex h-[46px] items-center justify-center rounded-md px-6 text-[15px] font-semibold" style="background-color: #ffffff; color: #0F4A46;">
+              Book a visit
+            </a>
+            <a href="/whitepaper/vision-guided-robotic-quality-inspection/" class="inline-flex h-[46px] items-center justify-center rounded-md border border-white/30 px-6 text-[15px] font-semibold text-white">
+              Read the whitepaper
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

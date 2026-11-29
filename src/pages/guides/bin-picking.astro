@@ -1,0 +1,179 @@
+---
+import GuideShell from '@components/guides/GuideShell.astro';
+
+const title = 'Bin picking without the training data | Spatia';
+const description =
+  'What makes bin picking hard, how a CAD-native picking stack works, and the numbers to measure before you scale a pilot. A practical guide from Spatia.';
+
+const faqs = [
+  {
+    q: 'Why is bin picking harder than a pick-and-place demo?',
+    a: 'A demo usually presents one component in a good pose. A production bin has overlap, occlusion, shine, changing fill levels and components that arrive at arbitrary angles. The cell has to recover from misses, not just perform the best pick.',
+  },
+  {
+    q: 'Do I need a fixture instead?',
+    a: 'Sometimes. A fixed fixture is the right answer for a stable, high-volume component where presentation can be controlled. Flexible picking is the right answer when the component mix or presentation changes.',
+  },
+  {
+    q: 'Can I use my existing robot?',
+    a: 'Spatia is built for BYOR on ROS 2 and validated on UR and Flexiv. Tell us what you run and we will confirm fit.',
+  },
+  {
+    q: 'How do you measure a picking pilot?',
+    a: 'Good components per hour over a full shift, interventions per shift, performance with a full and an almost empty bin, recovery after a jam, and whether the place is verified. Not the best minute of a demo.',
+  },
+  {
+    q: 'Do I need CAD for every component?',
+    a: 'For a CAD-native pipeline, yes. The CAD model is the reference. If you do not have one, talk to us and we will work out the best route for the component.',
+  },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Bin picking without the training data',
+  description,
+  datePublished: '2026-11-29',
+  dateModified: '2026-11-29',
+  author: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+  publisher: { '@type': 'Organization', name: 'Spatia', url: 'https://www.spatia.sg' },
+  mainEntityOfPage: 'https://www.spatia.sg/guides/bin-picking/',
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.q,
+    acceptedAnswer: { '@type': 'Answer', text: faq.a },
+  })),
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.spatia.sg/' },
+    { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.spatia.sg/guides/' },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: 'Bin picking',
+      item: 'https://www.spatia.sg/guides/bin-picking/',
+    },
+  ],
+};
+---
+
+<GuideShell
+  title={title}
+  description={description}
+  label="Application guide"
+  h1="Bin picking, without the training data."
+  intro="A bin is not a demo. Components overlap, hide each other, arrive at any angle and leave gaps that change with every pick. This guide covers the stack, the trade-offs and the numbers that decide whether a pilot scales."
+  updated="29 November 2026"
+  jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd]}
+  faqs={faqs}
+  related={[
+    {
+      title: 'How to evaluate a picking cell',
+      href: '/guides/picking-cell/',
+      desc: 'The full buyer guide: see, pick, place, verify and recover.',
+    },
+    {
+      title: 'CAD-native perception, explained',
+      href: '/guides/cad-native-perception/',
+      desc: 'How a design model becomes an explicit 6D pose.',
+    },
+    {
+      title: 'Vision-guided robotic inspection',
+      href: '/guides/vision-guided-inspection/',
+      desc: 'What changes when the robot carries the camera.',
+    },
+  ]}
+>
+  <h2>What makes bin picking hard</h2>
+  <h3>The scene changes after every pick</h3>
+  <p>
+    Picking one component from a clean presentation is a solved demo. Picking from a real bin is a different problem because the scene changes after every pick.
+  </p>
+  <ul>
+    <li><strong>Overlap and occlusion.</strong> Components hide each other. The visible geometry may not be enough to identify a reliable grasp.</li>
+    <li><strong>Arbitrary presentation.</strong> The same component can arrive face up, on its edge or upside down.</li>
+    <li><strong>Shine and transparency.</strong> Polished metal, clear plastic and dark surfaces can degrade depth.</li>
+    <li><strong>Fill level.</strong> A full bin and an almost empty bin are different perception problems.</li>
+    <li><strong>Recovery.</strong> A missed grasp or a jam needs a safe retry, not a stopped line and a person.</li>
+  </ul>
+
+  <h2>The stack that solves it</h2>
+  <h3>Six layers, one loop</h3>
+  <ol class="mt-4 max-w-[760px] list-decimal pl-6 text-[17px] leading-[1.75] text-sp-body">
+    <li><strong>Perception.</strong> Find the component and estimate its 6D pose. CAD-native systems render references from the model instead of learning from labelled photos.</li>
+    <li><strong>Grasp planning.</strong> Choose an approach and a grasp that the gripper can actually reach, with no collision.</li>
+    <li><strong>Motion.</strong> Carry the pose into the robot frame and plan a reachable path.</li>
+    <li><strong>Execution.</strong> Pick, place and apply the process, including torque where the step needs it.</li>
+    <li><strong>Verification.</strong> Confirm the result at the station. A pick that looks right is not the same as a place that passed.</li>
+    <li><strong>Recovery.</strong> Detect a miss, retry safely and escalate only when needed.</li>
+  </ol>
+
+  <h2>Trained vision vs CAD-native perception</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Trained vision</th><th>CAD-native</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>New component</td><td>Collect images, label, retrain, test</td><td>Load the CAD and generate references</td></tr>
+        <tr><td>Changeover</td><td>A new dataset and model</td><td>A new model file</td></tr>
+        <tr><td>New SKU</td><td>Data collection becomes the bottleneck</td><td>The CAD becomes the input</td></tr>
+        <tr><td>Output</td><td>Class and confidence</td><td>Explicit 6D pose</td></tr>
+        <tr><td>Best fit</td><td>Stable, high-volume components</td><td>Mixed components and variable presentation</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Fixture or flexible picking?</h2>
+  <p>
+    Not every problem needs more AI. A better fixture can be the cheapest answer for a stable, high-volume component.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th></th><th>Fixed fixture</th><th>Flexible picking</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Presentation</td><td>One fixture per component</td><td>Bin, tray or conveyor</td></tr>
+        <tr><td>Changeover</td><td>New fixture, new setup</td><td>New CAD model</td></tr>
+        <tr><td>Strength</td><td>Fast and repeatable at high volume</td><td>Handles variation without a fixture per component</td></tr>
+        <tr><td>Limit</td><td>Component-specific and inflexible</td><td>Needs perception, planning and checks</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The numbers to measure</h2>
+  <ul>
+    <li><strong>Good components per hour</strong> over a full shift, not the best minute.</li>
+    <li><strong>Interventions per shift.</strong> How often a person has to step in.</li>
+    <li><strong>Fill-level range.</strong> Full bin, half bin, almost empty.</li>
+    <li><strong>Recovery time</strong> after a miss or a jam.</li>
+    <li><strong>Place verification rate.</strong> The pick is only half the job.</li>
+    <li><strong>Changeover time</strong> for a new component.</li>
+  </ul>
+
+  <h2>What a good pilot looks like</h2>
+  <ul>
+    <li>One component, one cell, one shift.</li>
+    <li>A full bin and an almost empty bin.</li>
+    <li>At least one planned failure and recovery.</li>
+    <li>A named person on the customer side.</li>
+    <li>A written pass or fail measure before the pilot starts.</li>
+    <li>A clear next step: scale, fix or stop.</li>
+  </ul>
+  <p>
+    The detailed question list is in
+    <a href="/guides/picking-cell/">How to evaluate a picking cell</a>.
+    For the perception layer behind the pick, read
+    <a href="/guides/cad-native-perception/">CAD-native perception, explained</a>.
+  </p>
+</GuideShell>

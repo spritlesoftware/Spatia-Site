@@ -1,0 +1,25 @@
+name: GEO audit
+
+on:
+  schedule:
+    # Every Monday at 03:00 UTC. Production only.
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Audit production GEO readiness
+        uses: Auriti-Labs/geo-optimizer-skill@v4.31.0
+        with:
+          url: https://www.spatia.sg
+          min-score: 75
+          format: sarif

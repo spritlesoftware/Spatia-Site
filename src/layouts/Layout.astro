@@ -60,6 +60,18 @@ const organizationJsonLd = {
     'https://www.instagram.com/spatia.sg/',
     'https://www.youtube.com/@spatia.intelligence',
   ],
+  founder: [
+    {
+      '@type': 'Person',
+      name: 'Balaji D Loganathan',
+      url: `${siteBase}/perspectives/balaji/`,
+    },
+    {
+      '@type': 'Person',
+      name: 'Surendran',
+      url: `${siteBase}/perspectives/surendran/`,
+    },
+  ],
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chennai',
@@ -79,6 +91,7 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   name: 'Spatia',
   url: siteBase,
+  dateModified: '2026-11-29',
   publisher: { '@type': 'Organization', name: 'Spatia', url: siteBase },
 };
 ---
@@ -102,6 +115,12 @@ const websiteJsonLd = {
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Spatia Blog"
+      href={`${siteBase}/rss.xml`}
+    />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="Spatia" />
@@ -149,6 +168,7 @@ const websiteJsonLd = {
     <slot name="head" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
 
     <script>
