@@ -9,7 +9,8 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/404') &&
-        !page.includes('/whitepaper/thank-you'),
+        !page.includes('/whitepaper/thank-you') &&
+        !page.includes('/blog/blueprint-figures/'),
     }),
   ],
 });

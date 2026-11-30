@@ -1,0 +1,211 @@
+---
+interface Props {
+  title?: string;
+}
+const { title = 'Robot cell: bin, camera, arm and fixture' } = Astro.props;
+---
+
+<figure class="bpf-hero" aria-label={title}>
+  <span class="bpf-hero-tag">FIG. 00 / ROBOT CELL</span>
+  <svg
+    viewBox="0 0 1000 500"
+    role="img"
+    aria-label="Technical line drawing of a robot cell: a bin of parts, an RGB-D camera, a six-axis arm and a fixture, with a part path between them"
+  >
+    <defs>
+      <marker id="bpf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#DDF3EE" />
+      </marker>
+      <marker id="bpf-arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#01AC95" />
+      </marker>
+    </defs>
+
+    <g transform="translate(0 58)">
+      <!-- registration and centre lines -->
+      <g stroke="#DDF3EE" fill="none" opacity=".28">
+        <line x1="30" y1="30" x2="70" y2="30" />
+        <line x1="30" y1="30" x2="30" y2="70" />
+        <line x1="970" y1="30" x2="930" y2="30" />
+        <line x1="970" y1="30" x2="970" y2="70" />
+        <line x1="30" y1="350" x2="70" y2="350" />
+        <line x1="30" y1="350" x2="30" y2="310" />
+        <line x1="970" y1="350" x2="930" y2="350" />
+        <line x1="970" y1="350" x2="970" y2="310" />
+        <line x1="500" y1="40" x2="500" y2="340" stroke-dasharray="22 8 4 8" />
+      </g>
+
+      <!-- bin -->
+      <g stroke="#DDF3EE" fill="none">
+        <path d="M74 190 L216 190 L194 306 L96 306 Z" stroke-width="1.8" />
+        <path d="M88 198 L202 198" stroke-width="1" opacity=".55" />
+        <path d="M100 306 L110 340 M190 306 L180 340" stroke-width="1" opacity=".5" />
+        <circle cx="120" cy="220" r="13" />
+        <circle cx="154" cy="212" r="15" />
+        <circle cx="178" cy="230" r="12" />
+        <circle cx="137" cy="248" r="14" />
+        <circle cx="170" cy="258" r="12" />
+        <path d="M108 282 C 132 266 164 268 184 286" stroke-dasharray="4 5" opacity=".55" />
+      </g>
+      <text x="96" y="364" class="bpf-label">BIN / STACK</text>
+
+      <!-- camera -->
+      <g stroke="#DDF3EE" fill="none">
+        <rect x="300" y="58" width="82" height="42" rx="3" stroke-width="1.8" />
+        <circle cx="341" cy="79" r="14" />
+        <circle cx="341" cy="79" r="5" fill="#DDF3EE" opacity=".8" />
+        <path d="M316 100 L250 190 M366 100 L432 190" stroke-dasharray="4 7" opacity=".48" />
+        <path d="M252 190 L430 190" stroke-dasharray="4 7" opacity=".48" />
+      </g>
+      <text x="300" y="42" class="bpf-label">CAMERA / RGB-D</text>
+
+      <!-- robot arm -->
+      <g stroke="#DDF3EE" fill="none">
+        <path d="M520 292 L646 292" stroke-width="2" />
+        <path d="M548 292 L548 268 M604 292 L604 268" stroke-width="1" opacity=".6" />
+        <circle cx="576" cy="258" r="18" stroke-width="1.8" />
+        <path d="M576 240 L566 160 L650 118 L708 176" stroke-width="2.4" />
+        <circle cx="566" cy="160" r="8" />
+        <circle cx="650" cy="118" r="8" />
+        <circle cx="708" cy="176" r="8" />
+        <path d="M708 176 L728 210 M708 176 L688 210 M700 190 L714 190" stroke-width="2" />
+        <path d="M688 216 L680 232 M728 216 L736 232" stroke-width="2" />
+        <path d="M604 292 C 624 318 642 318 650 292" stroke-dasharray="4 5" opacity=".45" />
+      </g>
+      <text x="548" y="364" class="bpf-label">6-AXIS ARM / BYOR</text>
+
+      <!-- fixture -->
+      <g stroke="#DDF3EE" fill="none">
+        <path d="M790 224 L948 224 L962 306 L776 306 Z" stroke-width="1.8" />
+        <path d="M802 236 L936 236" stroke-width="1" opacity=".55" />
+        <rect x="812" y="252" width="38" height="28" />
+        <rect x="858" y="252" width="38" height="28" />
+        <rect x="904" y="252" width="38" height="28" />
+        <path d="M812 288 L938 288" stroke-dasharray="4 5" opacity=".55" />
+      </g>
+      <text x="790" y="364" class="bpf-label">FIXTURE / TRAY</text>
+
+      <!-- part path -->
+      <g fill="none">
+        <path
+          d="M188 238 C 310 104, 462 96, 588 188 S 736 250, 872 246"
+          stroke="#01AC95"
+          stroke-width="2"
+          stroke-dasharray="7 8"
+          marker-end="url(#bpf-arrow-green)"
+        />
+        <circle cx="188" cy="238" r="4.5" fill="#01AC95" stroke="none" />
+        <circle cx="588" cy="188" r="4.5" fill="#01AC95" stroke="none" />
+        <circle cx="872" cy="246" r="4.5" fill="#01AC95" stroke="none" />
+      </g>
+      <text x="420" y="94" class="bpf-label bpf-label-green">PART FLOW / CONCEPT</text>
+
+      <!-- dimensions -->
+      <g stroke="#DDF3EE" fill="none" opacity=".7">
+        <line x1="96" y1="330" x2="194" y2="330" marker-start="url(#bpf-arrow)" marker-end="url(#bpf-arrow)" />
+        <line x1="776" y1="330" x2="962" y2="330" marker-start="url(#bpf-arrow)" marker-end="url(#bpf-arrow)" />
+        <line x1="96" y1="318" x2="96" y2="338" />
+        <line x1="194" y1="318" x2="194" y2="338" />
+        <line x1="776" y1="318" x2="776" y2="338" />
+        <line x1="962" y1="318" x2="962" y2="338" />
+      </g>
+      <text x="112" y="322" class="bpf-dim">A</text>
+      <text x="842" y="322" class="bpf-dim">B</text>
+
+      <!-- section marks -->
+      <g stroke="#DDF3EE" fill="none" opacity=".55">
+        <path d="M470 44 L470 72 M458 58 L482 58" />
+        <text x="474" y="50" class="bpf-dim">A</text>
+        <path d="M736 44 L736 72 M724 58 L748 58" />
+        <text x="740" y="50" class="bpf-dim">B</text>
+      </g>
+    </g>
+
+    <!-- plate footer -->
+    <g transform="translate(30 456)">
+      <line x1="0" y1="0" x2="940" y2="0" stroke="#DDF3EE" opacity=".2" />
+      <text x="0" y="18" class="bpf-dim">FIG. 00</text>
+      <text x="94" y="18" class="bpf-dim">ROBOT CELL / PICK · TURN · LOAD · CHECK · PLACE</text>
+      <text x="760" y="18" class="bpf-dim">CONCEPT — NOT A CUSTOMER LINE</text>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .bpf-hero {
+    position: relative;
+    margin: 0;
+    padding: clamp(10px, 2vw, 18px);
+    background:
+      linear-gradient(rgba(221, 243, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(221, 243, 238, 0.045) 1px, transparent 1px),
+      radial-gradient(ellipse 65% 45% at 50% 0%, rgba(1, 172, 149, 0.12), transparent 75%),
+      linear-gradient(135deg, #0d3b36 0%, #0b332f 48%, #092e2a 100%);
+    background-size: 24px 24px, 24px 24px, 100% 100%, 100% 100%;
+    border: 1px solid rgba(221, 243, 238, 0.28);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .bpf-hero::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(221, 243, 238, 0.1);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+
+  .bpf-hero svg {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .bpf-hero-tag {
+    position: absolute;
+    z-index: 2;
+    top: 14px;
+    left: 18px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.16em;
+    color: rgba(221, 243, 238, 0.55);
+  }
+
+  .bpf-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    fill: #b7c5c3;
+  }
+
+  .bpf-label-green {
+    fill: #01ac95;
+  }
+
+  .bpf-dim {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    fill: rgba(221, 243, 238, 0.55);
+  }
+
+  @media (max-width: 640px) {
+    .bpf-label {
+      font-size: 18px;
+    }
+
+    .bpf-dim {
+      font-size: 15px;
+    }
+
+    .bpf-hero-tag {
+      top: 10px;
+      left: 12px;
+      font-size: 7px;
+    }
+  }
+</style>
