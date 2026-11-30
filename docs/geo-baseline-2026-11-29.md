@@ -15,7 +15,7 @@ These are the scores before the 29 November implementation pass. Re-run after de
 | Guide: picking cell | 83 | Good |
 | Technology | 79 | Good |
 | Home | 80 | Good |
-| Blog index | 74 | Good |
+| H2R — All essays | 74 | Good |
 
 Their self-selected benchmark median is 65. The site is above the median; the remaining gap is mostly entity and author signal, not crawler access.
 
@@ -75,7 +75,7 @@ Deployed `f1d5538` and `e3caa3a` (the second fixes hidden-file copying, so `/.we
 | Guides index | 92 | Excellent |
 | Technology | 92 | Excellent |
 | Home | 91 | Excellent |
-| Blog index | 91 | Excellent |
+| H2R — All essays | 91 | Excellent |
 
 All pages: robots 14/14, llms 6/6, schema 14/14, meta 11/11, content 14/14, signals 6/6, Google AI 19–20/20.
 
@@ -83,7 +83,7 @@ Remaining shared gaps:
 
 - `ai_discovery` 2/3: the four endpoint files are live, but the tool's markdown-negotiation check needs nginx to answer `Accept: text/markdown` with `content-type: text/markdown`.
 - `brand_entity` 6–10/12: homepage title/H1 still say `Spatia Nexa` while Organization says `Spatia`; the other session owns that. Knowledge Graph links are still LinkedIn only.
-- Home/about/blog/guides/technology carry a low-severity `-1` negative signal. The whitepaper has no penalty.
+- Home/about/H2R/guides/technology carry a low-severity `-1` negative signal. The whitepaper has no penalty.
 
 ## Post-change local verification
 

@@ -2,6 +2,7 @@
 import Layout from '@layouts/Layout.astro';
 import Navbar from '@components/shared/Navbar.astro';
 import Footer from '@components/shared/Footer.astro';
+import H2RTabs from '@components/h2r/H2RTabs.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
@@ -10,8 +11,8 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 ---
 
 <Layout
-  title="Blog | Spatia"
-  description="Stories, deep dives, and insights from the team building spatial intelligence for the physical world."
+  title="H2R — All essays | Spatia"
+  description="Human to Robot: essays, field notes and conversations on how machines learn to understand the physical world."
 >
   <Navbar activeLink="blog" />
   <main id="main-content">
@@ -19,7 +20,11 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     <!-- Hero -->
     <section class="pt-36 pb-16 bg-white">
       <div class="max-w-[1280px] mx-auto px-8 md:px-16">
-        <p class="section-label mb-4 reveal">Blog</p>
+        <p class="section-label mb-4 reveal">
+          <a href="/h2r/" class="transition-colors hover:text-sp-green">H2R</a>
+          <span class="mx-1.5 text-sp-body/40" aria-hidden="true">/</span>
+          All essays
+        </p>
         <h1
           class="text-sp-heading font-bold tracking-[-0.03em] reveal reveal-delay-1"
           style="font-size: clamp(40px, 5vw, 64px); line-height: 1.05;"
@@ -30,8 +35,11 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
           class="mt-5 text-sp-body leading-[1.7] max-w-[620px] reveal reveal-delay-2"
           style="font-size: 17px;"
         >
-          {posts.length} essays on CAD-native perception, robot execution and the last inch, from the team building spatial intelligence for the factory floor.
+          Human to Robot. {posts.length} essays on CAD-native perception, robot execution and the last inch, from the team building spatial intelligence for the factory floor.
         </p>
+        <div class="mt-6 reveal reveal-delay-3">
+          <H2RTabs active="all" />
+        </div>
         <p class="mt-4 text-[14px] reveal reveal-delay-3">
           <a href="/rss.xml" class="font-semibold text-sp-green underline-offset-4 hover:underline">Subscribe via RSS</a>
           <span class="mx-2 text-[#D1D5DB]" aria-hidden="true">·</span>

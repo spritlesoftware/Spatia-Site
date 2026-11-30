@@ -7,9 +7,9 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Spatia Blog',
+    title: 'Spatia H2R — All essays',
     description:
-      'Essays from the team building spatial intelligence for robots in manufacturing.',
+      'Human to Robot: essays, field notes and conversations on how machines learn to understand the physical world.',
     site: context.site,
     items: posts.map((post) => ({
       title: post.data.title,

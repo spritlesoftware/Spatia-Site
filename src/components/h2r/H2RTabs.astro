@@ -1,0 +1,30 @@
+---
+interface Props {
+  active: 'all' | 'tech' | 'business';
+}
+
+const { active } = Astro.props;
+
+const tabs = [
+  { key: 'all', label: 'All essays', href: '/blog/' },
+  { key: 'tech', label: 'Tech notes', href: '/h2r/tech/' },
+  { key: 'business', label: 'Business notes', href: '/h2r/business/' },
+] as const;
+---
+
+<nav aria-label="H2R sections" class="flex flex-wrap items-center gap-2">
+  {tabs.map((tab) => (
+    <a
+      href={tab.href}
+      aria-current={active === tab.key ? 'page' : undefined}
+      class:list={[
+        'inline-flex h-9 items-center rounded-full border px-4 text-[12px] font-semibold uppercase tracking-[0.08em] transition-colors duration-150',
+        active === tab.key
+          ? 'border-sp-heading bg-sp-heading text-white'
+          : 'border-sp-border text-sp-heading hover:border-sp-green hover:text-sp-green',
+      ]}
+    >
+      {tab.label}
+    </a>
+  ))}
+</nav>

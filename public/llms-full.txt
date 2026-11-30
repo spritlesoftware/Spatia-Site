@@ -63,6 +63,15 @@ Through Seewise.AI, Spatia has live deployments with Panasonic, TVS Lucas, Hyund
 
 The same vision AI reached 100% at a fixed Panasonic station and 86% on a live TVS Lucas operator line. The model was not the problem. The line was: a worker's body blocked the view, and components arrived at a different angle each time. That is the case for robot-held inspection — a better viewpoint and an execution layer, not a better model.
 
+## H2R — Human to Robot
+
+H2R is Spatia's editorial home for essays, field notes and conversations on how machines learn to understand the physical world.
+
+- H2R hub: https://www.spatia.sg/h2r/
+- All essays: https://www.spatia.sg/blog/
+- Tech notes: https://www.spatia.sg/h2r/tech/
+- Business notes: https://www.spatia.sg/h2r/business/
+
 ## Guides
 
 ### How to evaluate a picking cell

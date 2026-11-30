@@ -11,6 +11,10 @@
   "keyPages": [
     "https://www.spatia.sg/about/",
     "https://www.spatia.sg/technology/",
+    "https://www.spatia.sg/h2r/",
+    "https://www.spatia.sg/blog/",
+    "https://www.spatia.sg/h2r/tech/",
+    "https://www.spatia.sg/h2r/business/",
     "https://www.spatia.sg/guides/",
     "https://www.spatia.sg/guides/cad-native-perception/",
     "https://www.spatia.sg/guides/bin-picking/",
@@ -25,5 +29,5 @@
   ],
   "compatibleRobots": ["Universal Robots", "Flexiv"],
   "languages": ["en"],
-  "updated": "2026-11-29"
+  "updated": "2026-11-30"
 }

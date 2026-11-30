@@ -15,7 +15,10 @@ Spatia gives industrial robots CAD-native perception and station-level SOP execu
 - [About Spatia](https://www.spatia.sg/about/)
 - [Technology](https://www.spatia.sg/technology/)
 - [Experience Centre](https://www.spatia.sg/experience-centre/)
-- [Blog](https://www.spatia.sg/blog/)
+- [H2R — Human to Robot](https://www.spatia.sg/h2r/)
+- [H2R — All essays](https://www.spatia.sg/blog/)
+- [H2R — Tech notes](https://www.spatia.sg/h2r/tech/)
+- [H2R — Business notes](https://www.spatia.sg/h2r/business/)
 - [Guides](https://www.spatia.sg/guides/)
 - [How to evaluate a picking cell](https://www.spatia.sg/guides/picking-cell/)
 - [CAD-native perception, explained](https://www.spatia.sg/guides/cad-native-perception/)
@@ -23,7 +26,6 @@ Spatia gives industrial robots CAD-native perception and station-level SOP execu
 - [Vision-guided robotic inspection](https://www.spatia.sg/guides/vision-guided-inspection/)
 - [Whitepaper: Give the camera an arm](https://www.spatia.sg/whitepaper/vision-guided-robotic-quality-inspection/)
 - [Glossary](https://www.spatia.sg/glossary/)
-- [H2R](https://www.spatia.sg/h2r/)
 - [Contact](https://www.spatia.sg/contact/)
 - [RSS feed](https://www.spatia.sg/rss.xml)
 - [Full reference](https://www.spatia.sg/llms-full.txt)
@@ -51,4 +53,4 @@ Spatia gives industrial robots CAD-native perception and station-level SOP execu
 
 people@spatia.sg
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30

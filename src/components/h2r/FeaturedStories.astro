@@ -16,17 +16,17 @@ const pick = (type: 'tech' | 'business') => {
 const sections = [
   {
     key: 'tech',
-    label: 'Tech Blogs',
+    label: 'Tech notes',
     blurb: 'Engineering notes, systems, and research on how machines perceive and reason.',
-    href: '/h2r/tech',
+    href: '/h2r/tech/',
     count: byType('tech').length,
     hero: pick('tech'),
   },
   {
     key: 'business',
-    label: 'Business Blogs',
+    label: 'Business notes',
     blurb: 'Industry perspectives, applications, and the value spatial intelligence unlocks.',
-    href: '/h2r/business',
+    href: '/h2r/business/',
     count: byType('business').length,
     hero: pick('business'),
   },
@@ -39,7 +39,7 @@ const sections = [
 
     <!-- Section header -->
     <div class="mb-14 reveal">
-      <p class="section-label">Featured Stories</p>
+      <p class="section-label">H2R / Featured essays</p>
     </div>
 
     <!-- Section entry cards -->
@@ -100,13 +100,13 @@ const sections = [
     <!-- View all link -->
     <div class="mt-14 reveal">
       <a
-        href="/blog"
+        href="/blog/"
         class="inline-flex items-center gap-2.5 text-[16px] font-semibold tracking-[-0.01em] transition-colors duration-200"
         style="color: #0F4A46;"
         onmouseover="this.style.color='#165255'"
         onmouseout="this.style.color='#0F4A46'"
       >
-        View all stories
+        View all essays
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14M12 5l7 7-7 7"/>
         </svg>
